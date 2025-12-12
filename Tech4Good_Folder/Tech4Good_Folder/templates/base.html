@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}Tech4Good{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+<header class="topbar">
+<div class="brand">Tech4<strong class="good">Good</strong></div>
+<div class="container">
+<nav class="nav">
+<a href="{{ url_for('index') }}">Home</a>
+<a href="{{ url_for('modules') }}">Modules</a>
+<a href="{{ url_for('projects') }}">Project Hub</a>
+<a href="{{ url_for('resources') }}">Resources</a>
+<a href="{{ url_for('about') }}">About</a>
+</nav>
+<div class="actions">
+{% if not session.get('user') %}
+<a class="btn-outline" href="{{ url_for('login') }}">Log In</a>
+<a class="btn-primary" href="{{ url_for('register') }}">Sign Up</a>
+{% else %}
+<a class="btn-outline" href="{{ url_for('dashboard') }}">Dashboard</a>
+{% endif %}
+</div>
+</div>
+
+</header>
+
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+
+<footer class="footer">
+<div>© {{ current_year if current_year else '2025' }} Tech4Good — Built for SDG education</div>
+<div class="foot-links">
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+</div>
+</footer>
+</body>
+</html>

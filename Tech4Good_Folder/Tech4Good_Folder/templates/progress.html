@@ -1,0 +1,14 @@
+@app.route('/progress')
+def progress():
+    if 'user' not in session:
+        return redirect(url_for('login'))
+    
+    # Calculate progress data
+    total_modules = len(MODULES_DATA)
+    completed_modules = 2  # This would come from database in a real app
+    completed_projects = 1  # This would come from database in a real app
+    
+    return render_template('progress.html',
+                         total_modules=total_modules,
+                         completed_modules=completed_modules,
+                         completed_projects=completed_projects)

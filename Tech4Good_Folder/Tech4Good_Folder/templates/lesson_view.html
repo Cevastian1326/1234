@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ lesson.title }} — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<a class="btn-outline" href="{{ url_for('module_view', module_id=module_id) }}" style="margin-bottom: 20px; display: inline-block;">← Back to {{ module.title }}</a>
+
+<div class="lesson-header">
+<h3>{{ module.icon }} {{ module.title }}</h3>
+<div class="progress-container">
+<div class="progress-info">
+<span>Lesson {{ lesson_id }} of {{ total_lessons }}</span>
+<span>{{ progress }}% Complete</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+</div>
+</div>
+
+<div class="lesson-card">
+<h4>{{ lesson.title }}</h4>
+
+<div class="lesson-section">
+<h5>📖 Learn</h5>
+<p>{{ lesson.content }}</p>
+</div>
+
+<div class="lesson-section">
+<h5>💡 Example</h5>
+<div class="example-box">{{ lesson.example }}</div>
+</div>
+
+<div class="lesson-section">
+<h5>✏️ Exercise</h5>
+<div class="exercise-box">{{ lesson.exercise }}</div>
+<form method="post">
+<textarea class="exercise-input" name="answer" placeholder="Write your answer here..." rows="6"></textarea>
+<button type="submit" class="btn-primary" style="margin-top: 15px;">Save Answer</button>
+</form>
+</div>
+</div>
+
+<div class="lesson-navigation">
+{% if lesson_id > 1 %}
+<a class="btn-outline" href="{{ url_for('lesson_view', module_id=module_id, lesson_id=lesson_id-1) }}">← Previous</a>
+{% else %}
+<span></span>
+{% endif %}
+
+{% if lesson_id < total_lessons %}
+<a class="btn-primary" href="{{ url_for('lesson_view', module_id=module_id, lesson_id=lesson_id+1) }}">Next →</a>
+{% else %}
+<a class="btn-primary" href="{{ url_for('module_view', module_id=module_id) }}">Complete Module ✓</a>
+{% endif %}
+</div>
+</section>
+{% endblock %}

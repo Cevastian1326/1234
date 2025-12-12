@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Tech4Good{% endblock %}
+{% block content %}
+<section class="dashboard">
+<aside class="sidebar">
+<div class="profile">
+<img src="{{ url_for('static', filename='img/avatar.png') }}" alt="avatar" />
+<h4>{{ session.user.name if session.user else 'Student' }}</h4>
+</div>
+<nav class="dash-nav">
+<a href="{{ url_for('modules') }}">📚 My Modules</a>
+<a href="{{ url_for('projects') }}">🚀 My Projects</a>
+<a href="#progress" class="progress-link">📈 Progress</a>
+<a href="#settings" class="settings-link" id="settings-toggle">⚙️ Settings</a>
+</nav>
+</aside>
+<section class="dash-main">
+<h2>Welcome back!</h2>
+<div class="stats-grid">
+<div class="stat">Modules completed<br><strong>2</strong></div>
+<div class="stat">Projects published<br><strong>1</strong></div>
+<div class="stat">Badges earned<br><strong>3</strong></div>
+</div>
+<div class="recent">
+<h3>Continue learning</h3>
+<div class="continue-card">Intro to Block Coding — <a href="{{ url_for('module_view', module_id=1) }}">Continue</a></div>
+</div>
+<div style="margin-top: 40px;">
+<h3>My Modules</h3>
+<div class="module-grid" style="margin-top: 20px;">
+{% for module_id, module in modules.items() %}
+<div class="module-card clickable-card" data-url="{{ url_for('module_view', module_id=module_id) }}">
+<div style="font-size: 32px; margin-bottom: 15px;">{{ module.icon }}</div>
+<h4>{{ module.title }}</h4>
+<p>{{ module.description }}</p>
+<a href="{{ url_for('module_view', module_id=module_id) }}" class="btn-outline">View Module</a>
+</div>
+{% endfor %}
+</div>
+</div>
+<div style="margin-top: 40px;">
+<h3>My Projects</h3>
+<div class="projects-list" style="margin-top: 20px;">
+{% for project in projects %}
+<div class="project-card clickable-card" data-url="{{ url_for('project_detail', project_id=project.id) }}">
+<div class="project-meta">
+<h4>{{ project.title }}</h4>
+<span class="tag">{{ project.sdg }}</span>
+</div>
+<p>{{ project.description[:150] }}...</p>
+<div class="project-actions">
+<a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn-outline">View Details</a>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+</section>
+<div id="settings-dropdown" style="display: none; position: fixed; top: 120px; right: 30px; background: rgba(15, 23, 42, 0.95); padding: 20px; border-radius: 10px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); z-index: 1000; min-width: 200px; border: 1px solid rgba(0, 212, 255, 0.3);">
+<h4 style="color: #00d4ff; margin-top: 0;">Settings</h4>
+<div class="dash-nav" style="flex-direction: column; gap: 10px;">
+<a href="{{ url_for('logout') }}" style="color: #ff6b6b;">🚪 Log Out</a>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const settingsToggle = document.getElementById('settings-toggle');
+    const progressLink = document.querySelector('.progress-link');
+    const dropdown = document.getElementById('settings-dropdown');
+
+    if (settingsToggle) {
+        settingsToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (dropdown) {
+                dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'block';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(e) {
+        if (dropdown && settingsToggle) {
+            if (!dropdown.contains(e.target) && !settingsToggle.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        }
+    });
+    
+    if (progressLink) {
+        progressLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const progressSection = document.querySelector('.stats-grid');
+            if (progressSection) {
+                progressSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    }
+
+    document.querySelectorAll('.clickable-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target.closest('a')) {
+                return;
+            }
+            const url = this.getAttribute('data-url');
+            if (url) {
+                window.location.href = url;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

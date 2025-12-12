@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}About — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<h2>About Tech4Good</h2>
+<p>Tech4Good is a learning platform that teaches students how to use block coding and technology to address social and environmental problems. Our content aligns with SDGs like Quality Education (SDG4) and Climate Action (SDG13).</p>
+
+<h2>Team</h2>
+<div class="team">
+    <div ><img class="image" src="{{ url_for('static', filename='images/morales.png') }}"><p>Morales, Garrencel G.</p></div>
+    <div><img class="image" src="{{ url_for('static', filename='images/dave.png') }}"><p>Vistal, John Dave</p></div>
+    <div><img class="image" src="{{ url_for('static', filename='images/dane.png') }}"><p>Vidal, Dayne Lourenz</p></div>
+    <div><img class="image" src="{{ url_for('static', filename='images/junh.png') }}"><p>Fesarit, Junh Cevastian</p></div>
+</div>
+</section>
+{% endblock %}

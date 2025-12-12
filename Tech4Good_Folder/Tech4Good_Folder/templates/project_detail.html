@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }} — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<a class="btn-outline" href="{{ url_for('projects') }}" style="margin-bottom: 20px; display: inline-block;">← Back to Projects</a>
+
+<div class="project-detail-header">
+<h2>{{ project.title }}</h2>
+<span class="tag large">{{ project.sdg }}</span>
+</div>
+
+<div class="project-detail-card">
+<div class="project-detail-meta">
+<div class="meta-item">
+<strong>👤 Created by:</strong> {{ project.author }}
+</div>
+<div class="meta-item">
+<strong>📅 Published:</strong> {{ project.date }}
+</div>
+<div class="meta-item">
+<strong>❤️ Likes:</strong> 47
+</div>
+</div>
+
+<div class="project-section">
+<h3>📋 Project Overview</h3>
+<p>{{ project.description }}</p>
+</div>
+
+<div class="project-section">
+<h3>🛠️ Tools & Technologies</h3>
+<div class="tools-grid">
+{% for tool in project.tools %}
+<div class="tool-card">{{ tool }}</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="project-section">
+<h3>💚 Impact & Benefits</h3>
+<div class="impact-box">
+{{ project.impact }}
+</div>
+</div>
+
+<div class="project-section">
+<h3>🎯 How It Works</h3>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-content">
+<h4>Data Collection</h4>
+<p>Sensors gather real-time data from the environment or user input.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-content">
+<h4>Processing</h4>
+<p>The system processes the data using block-coded algorithms.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-content">
+<h4>Output & Action</h4>
+<p>Results are displayed or automated actions are triggered based on the data.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="project-section">
+<h3>💡 Want to Build Something Similar?</h3>
+<p>This project was built using concepts from our learning modules. Start with these:</p>
+<div class="recommended-modules">
+<a href="{{ url_for('module_view', module_id=1) }}" class="module-link">
+📘 Intro to Block Coding
+</a>
+<a href="{{ url_for('module_view', module_id=3) }}" class="module-link">
+📊 Data & Sensors
+</a>
+</div>
+</div>
+
+<div class="project-actions-footer">
+<button class="btn-primary large">❤️ Like This Project</button>
+<button class="btn-outline large">💬 Leave a Comment</button>
+<button class="btn-outline large">🔗 Share</button>
+</div>
+</div>
+</section>
+{% endblock %}

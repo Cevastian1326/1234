@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Home — Tech4Good{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-inner">
+<div class="intro">Welcome to Tech4<strong class="good">Good</strong> Website</div>
+<h1 class="build">Learn to build tech for good.</h1>
+<p>Interactive block-based lessons, project ideas aligned to SDGs, and a community to share what you build.</p>
+<div class="hero-cta">
+<a class="btn-primary large" href="{{ url_for('modules') }}">Start Learning</a>
+<a class="btn-outline large" href="{{ url_for('projects') }}">Browse Projects</a>
+</div>
+</div>
+</section>
+{% endblock %}

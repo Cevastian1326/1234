@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}{{ resource.title }} — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<a class="btn-outline" href="{{ url_for('resources') }}" style="margin-bottom: 20px; display: inline-block;">← Back to Resources</a>
+
+<div class="resource-detail-header">
+<div class="resource-badges">
+<span class="badge">{{ resource.category }}</span>
+<span class="badge">⏱️ {{ resource.duration }}</span>
+</div>
+<h2>{{ resource.title }}</h2>
+<p class="resource-subtitle">{{ resource.description }}</p>
+</div>
+
+<div class="resource-detail-card">
+{% if resource.id == 1 %}
+<div class="content-section">
+<h3>What is Block Coding?</h3>
+<p>Block coding, also known as visual programming, is a beginner-friendly approach to programming where you create code by dragging and dropping blocks instead of typing text. Each block represents a command or action, making it easy to see the logic flow of your program.</p>
+</div>
+
+<div class="content-section">
+<h3>Why Start with Block Coding?</h3>
+<ul class="styled-list">
+<li><strong>Visual Learning:</strong> See how code works without syntax errors</li>
+<li><strong>Logic First:</strong> Focus on problem-solving instead of memorizing commands</li>
+<li><strong>Instant Feedback:</strong> Test your program immediately</li>
+<li><strong>Fun & Engaging:</strong> Create games and animations quickly</li>
+</ul>
+</div>
+
+<div class="content-section">
+<h3>Popular Block Coding Platforms</h3>
+<div class="platform-grid">
+<div class="platform-card">
+<h4>Scratch</h4>
+<p>Perfect for beginners, create games and stories</p>
+</div>
+<div class="platform-card">
+<h4>Blockly</h4>
+<p>Google's block coding library, very flexible</p>
+</div>
+<div class="platform-card">
+<h4>Code.org</h4>
+<p>Guided lessons and structured learning path</p>
+</div>
+</div>
+</div>
+
+{% elif resource.id == 2 %}
+<div class="content-section">
+<h3>The 17 Sustainable Development Goals</h3>
+<p>The SDGs are a universal call to action to end poverty, protect the planet, and ensure prosperity for all by 2030. Technology plays a crucial role in achieving these goals.</p>
+</div>
+
+<div class="content-section">
+<h3>Key SDGs for Tech Projects</h3>
+<div class="sdg-list">
+<div class="sdg-item">
+<strong>SDG 4: Quality Education</strong>
+<p>Build educational apps and tools that make learning accessible</p>
+</div>
+<div class="sdg-item">
+<strong>SDG 6: Clean Water</strong>
+<p>Create monitoring systems for water quality</p>
+</div>
+<div class="sdg-item">
+<strong>SDG 7: Affordable Energy</strong>
+<p>Design energy tracking and optimization systems</p>
+</div>
+<div class="sdg-item">
+<strong>SDG 13: Climate Action</strong>
+<p>Build environmental monitoring and awareness tools</p>
+</div>
+</div>
+</div>
+
+{% elif resource.id == 3 %}
+<div class="content-section">
+<h3>Understanding Sensors</h3>
+<p>Sensors are the bridge between the physical world and digital systems. They convert real-world phenomena into data that computers can process.</p>
+</div>
+
+<div class="content-section">
+<h3>Common Sensors for Beginners</h3>
+<ul class="styled-list">
+<li><strong>Temperature Sensor:</strong> Measures heat/cold in degrees</li>
+<li><strong>Light Sensor:</strong> Detects brightness levels</li>
+<li><strong>Motion Sensor:</strong> Detects movement in an area</li>
+<li><strong>Moisture Sensor:</strong> Measures water content in soil</li>
+<li><strong>Air Quality Sensor:</strong> Detects pollutants in air</li>
+</ul>
+</div>
+
+{% else %}
+<div class="content-section">
+<h3>About This Resource</h3>
+<p>{{ resource.description }}</p>
+</div>
+
+<div class="content-section">
+<h3>Key Takeaways</h3>
+<ul class="styled-list">
+<li>Understand the fundamental concepts and applications</li>
+<li>Learn from real-world examples and case studies</li>
+<li>Get practical tips for implementing solutions</li>
+<li>Connect with the community and share your progress</li>
+</ul>
+</div>
+{% endif %}
+
+<div class="content-section">
+<h3>Next Steps</h3>
+<p>Ready to put this knowledge into practice? Check out our modules or start a project!</p>
+<div class="next-steps-buttons">
+<a class="btn-primary large" href="{{ url_for('modules') }}">Explore Modules</a>
+<a class="btn-outline large" href="{{ url_for('projects') }}">View Projects</a>
+</div>
+</div>
+</div>
+
+<div class="related-resources">
+<h3>Related Resources</h3>
+<p>Continue learning with these related materials</p>
+<div class="related-grid">
+<a href="#" class="related-card">
+<span class="related-icon">📚</span>
+<strong>Advanced Block Coding</strong>
+</a>
+<a href="#" class="related-card">
+<span class="related-icon">🎯</span>
+<strong>Project Planning Guide</strong>
+</a>
+<a href="#" class="related-card">
+<span class="related-icon">💡</span>
+<strong>SDG Ideas Library</strong>
+</a>
+</div>
+</div>
+</section>
+{% endblock %}

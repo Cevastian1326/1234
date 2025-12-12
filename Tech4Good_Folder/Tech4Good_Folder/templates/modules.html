@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Modules — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<h2>Learning Modules</h2>
+<p>Each module contains lessons, exercises, and a mini-project you can save.</p>
+<div class="module-grid">
+{% for module in modules %}
+<div class="module-card">
+<h4>{{ module.icon }} {{ module.title }}</h4>
+<p>{{ module.description }}</p>
+<a class="btn-outline" href="{{ url_for('module_view', module_id=module.id) }}">Open</a>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

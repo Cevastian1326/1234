@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ module.title }} — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<a class="btn-outline" href="{{ url_for('modules') }}" style="margin-bottom: 20px; display: inline-block;">← Back to Modules</a>
+
+<h2>{{ module.icon }} {{ module.title }}</h2>
+<p>Complete all lessons to master this module.</p>
+
+<div class="lessons-list">
+{% for lesson in module.lessons %}
+<div class="lesson-item">
+<div class="lesson-number">{{ loop.index }}</div>
+<div class="lesson-info">
+<h4>{{ lesson.title }}</h4>
+<p>{{ lesson.content[:100] }}...</p>
+</div>
+<a class="btn-primary" href="{{ url_for('lesson_view', module_id=module_id, lesson_id=lesson.id) }}">Start Lesson</a>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

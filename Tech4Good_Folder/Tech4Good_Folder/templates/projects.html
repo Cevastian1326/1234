@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Project Hub — Tech4Good{% endblock %}
+{% block content %}
+<section class="page">
+<h2>Project Hub</h2>
+<p>Explore student-submitted projects focused on SDGs. Get inspired and create your own!</p>
+
+<div class="projects-filter">
+    <button class="filter-btn active" data-filter="all">All Projects</button>
+    <button class="filter-btn" data-filter="water">SDG 6: Water</button>
+    <button class="filter-btn" data-filter="climate">SDG 13: Climate</button>
+    <button class="filter-btn" data-filter="education">SDG 4: Education</button>
+    <button class="filter-btn" data-filter="energy">SDG 7: Energy</button>
+</div>
+
+<div class="projects-list">
+{% for project in projects %}
+<div class="project-card">
+<div class="project-header">
+<div class="project-meta">
+<h4>{{ project.title }}</h4>
+<span class="tag">{{ project.sdg }}</span>
+</div>
+<div class="project-author">
+<span>👤 {{ project.author }}</span>
+<span class="date">📅 {{ project.date }}</span>
+</div>
+</div>
+<p class="project-description">{{ project.description }}</p>
+<div class="project-tools">
+<strong>Tools used:</strong>
+{% for tool in project.tools %}
+<span class="tool-tag">{{ tool }}</span>
+{% endfor %}
+</div>
+<div class="project-impact">
+<strong>💚 Impact:</strong> {{ project.impact }}
+</div>
+<div class="project-actions">
+<a class="btn-primary" href="{{ url_for('project_detail', project_id=project.id) }}">View Details</a>
+<a class="btn-outline" href="#">Like ❤️</a>
+</div>
+</div>
+{% endfor %}
+</div>
+
+<div class="submit-project">
+<h3>Have a project to share?</h3>
+<p>Submit your SDG-aligned project and inspire other students!</p>
+<a class="btn-primary large" href="#">Submit Your Project</a>
+</div>
+</section>
+{% endblock %}
